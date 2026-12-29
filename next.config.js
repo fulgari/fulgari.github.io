@@ -1,14 +1,7 @@
-const isProd = process.env.NODE_ENV === 'production';
-
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+module.exports = {
   reactStrictMode: true,
-  assetPrefix: isProd ? 'https://fulgari.github.io' : '',
-  images: {
-  loader: 'akamai',
-  path: '',
-  },
-
-}
-
-module.exports = nextConfig
+  images: { loader: 'akamai', path: '' },
+  poweredByHeader: false,
+  experimental: { cpus: 3 },
+};
