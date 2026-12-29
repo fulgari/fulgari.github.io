@@ -1,30 +1,14 @@
+import Silk from '../components/Silk';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Layout, Arrow } from '../layout/layout';
 import { getAllPosts } from '../lib/api';
 
 type Post = { title: string; slug: string; date: string };
 function Frontispiece() {
-  const image = useRef<HTMLDivElement>(null);
   return (
-    <section
-      className="front"
-      onPointerMove={(e) => {
-        if (e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches)
-          return;
-        const r = e.currentTarget.getBoundingClientRect();
-        image.current!.style.transform =
-          'translate3d(' +
-          (e.clientX / r.width - 0.5) * -20 +
-          'px,' +
-          ((e.clientY - r.top) / r.height - 0.5) * -14 +
-          'px,0)';
-      }}
-      onPointerLeave={() => {
-        image.current!.style.transform = '';
-      }}
-    >
-      <div className="fold" ref={image} aria-hidden="true" />
+    <section className="front">
+      <Silk />
       <div className="shell intro">
         <h1>Fulgari</h1>
         <p>

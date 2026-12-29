@@ -240,15 +240,73 @@ nav a:hover:after {
   background: #050506;
   color: #f1f0ec;
   display: grid;
-  min-height: clamp(510px, 42vw, 665px);
+  min-height: clamp(425px, 35vw, 510px);
+}
+.fold,
+.silk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
 }
 .fold {
-  position: absolute;
-  inset: -15px;
   background: url(/graphite.webp) 55% center/cover no-repeat;
-  z-index: -2;
-  transition: transform 1.6s cubic-bezier(0.2, 0.78, 0.22, 1);
-  animation: lightIn 1.55s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fold[data-glow='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, transparent 40%, #cad6e323 53%, transparent 66%);
+    animation: drift 6s ease-in-out infinite alternate;
+  }
+  .fold[data-paused='true']::after {
+    animation-play-state: paused;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-12%);
+    opacity: 0.3;
+  }
+  to {
+    transform: translateX(47%);
+  }
+}
+.silk {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.silk.ready {
+  opacity: 1;
+}
+.motion {
+  position: absolute;
+  right: max(8.5%, calc((100% - 1056px) / 2));
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin-right: -12px;
+  opacity: 0.68;
+  transition:
+    opacity 0.25s,
+    background 0.25s;
+}
+.motion:hover,
+.motion:focus-visible {
+  opacity: 1;
+  background: #ffffff12;
+}
+@media (prefers-reduced-motion: reduce) {
+  .silk,
+  .motion {
+    display: none;
+  }
 }
 .front:before {
   content: '';
@@ -259,28 +317,20 @@ nav a:hover:after {
     linear-gradient(180deg, #060809ab 0%, transparent 32%, transparent 70%, #0d0f10 100%),
     linear-gradient(90deg, #090b0c70, transparent 72%);
 }
-.front:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(108deg, transparent 42%, #c5dfff0d 52%, transparent 62%) 0 0/300% 100%;
-  animation: gleam 9s ease-in-out infinite alternate;
-}
 .intro {
   padding: 126px 0 60px;
   animation: arrive 1.1s ease-out;
 }
 .intro h1 {
   font-family: var(--display);
-  font-size: clamp(78px, 7.6vw, 118px);
+  font-size: 44px;
   line-height: 0.95;
   font-weight: 400;
-  letter-spacing: -0.052em;
+  letter-spacing: -0.025em;
   margin-left: -0.035em;
 }
 .intro p {
-  margin: 28px 0 15px;
+  margin: 20px 0 10px;
   font-size: clamp(16px, 1.28vw, 19px);
   line-height: 1.98;
   letter-spacing: 0.08em;
@@ -461,19 +511,6 @@ footer a {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes lightIn {
-  from {
-    opacity: 0.38;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes gleam {
-  to {
-    background-position: 100% 0;
   }
 }
 @keyframes underline {
@@ -945,19 +982,19 @@ summary {
     width: 30px;
   }
   .front {
-    min-height: 480px;
+    min-height: 385px;
   }
   .intro {
-    padding: 152px 0 48px;
+    padding: 110px 0 38px;
   }
   .intro h1 {
-    font-size: clamp(60px, 14.5vw, 78px);
+    font-size: 36px;
   }
   .intro p {
     font-size: 15px;
     line-height: 2;
     letter-spacing: 0.025em;
-    margin: 26px 0 12px;
+    margin: 18px 0 8px;
   }
   .fold {
     background-position: 70% center;
