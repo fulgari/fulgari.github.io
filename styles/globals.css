@@ -160,21 +160,18 @@ footer a,
 .brand {
   margin-right: auto;
   line-height: 0;
+  min-height: 44px;
 }
 .brand span {
   display: block;
-  width: 126px;
-  height: 48px;
-  background: url(/signature.webp) left center/contain no-repeat;
+  width: 102px;
+  aspect-ratio: 3 / 1;
+  /* Use the original alpha for the strokes and keep the i dot vermilion in both themes. */
+  background: radial-gradient(circle closest-side at 93.2% 26.5%, #ff470d 38%, currentColor 44%);
+  -webkit-mask: url(/signature.webp) center / contain no-repeat;
+  mask: url(/signature.webp) center / contain no-repeat;
   text-indent: -9999px;
-  filter: brightness(0);
-  transition:
-    transform 0.45s,
-    filter 0.4s;
-}
-[data-theme='dark'] .brand span,
-.coverNav:not(.scrolled) .brand span {
-  filter: brightness(0) invert(0.94);
+  transition: transform 0.45s;
 }
 .brand:hover span {
   transform: rotate(-3deg) scale(1.055);
@@ -276,14 +273,14 @@ nav a:hover:after {
 }
 .intro h1 {
   font-family: var(--display);
-  font-size: clamp(94px, 10vw, 160px);
+  font-size: clamp(78px, 7.6vw, 118px);
   line-height: 0.95;
   font-weight: 400;
   letter-spacing: -0.052em;
   margin-left: -0.035em;
 }
 .intro p {
-  margin: 34px 0 15px;
+  margin: 28px 0 15px;
   font-size: clamp(16px, 1.28vw, 19px);
   line-height: 1.98;
   letter-spacing: 0.08em;
@@ -926,8 +923,7 @@ summary {
     gap: 12px;
   }
   .brand span {
-    width: 88px;
-    height: 42px;
+    width: 78px;
   }
   .coverNav {
     margin-bottom: -72px;
@@ -955,7 +951,7 @@ summary {
     padding: 152px 0 48px;
   }
   .intro h1 {
-    font-size: clamp(76px, 18vw, 114px);
+    font-size: clamp(60px, 14.5vw, 78px);
   }
   .intro p {
     font-size: 15px;
@@ -1092,8 +1088,7 @@ summary {
     font-size: 13px;
   }
   .brand span {
-    width: 71px;
-    height: 39px;
+    width: 68px;
   }
 
   .paper {
