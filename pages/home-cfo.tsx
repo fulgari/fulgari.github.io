@@ -41,7 +41,7 @@ function Curve({ result, years }: { result: ReturnType<typeof project>; years: n
           <path d={path(plan.points) + ' L600 240 H0 Z'} fill="url(#projection)" />
           <path
             d={'M0 ' + y(goal) + 'h600'}
-            stroke="#f37336"
+            stroke="var(--signal)"
             strokeDasharray="4 6"
             strokeWidth="1.6"
           />
