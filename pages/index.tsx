@@ -10,14 +10,11 @@ function Frontispiece() {
     <section className="front">
       <Silk />
       <div className="shell intro">
-        <h1>Fulgari</h1>
-        <p>
-          我是一名喜欢设计的 Web 开发者。
+        <h1>
+          光标闪了两下，
           <br />
-          写些关于编辑器、图形和 AI 的手记。
-          <br />
-          平时弹吉他、玩滑板，也爱打 PS4。
-        </p>
+          琴弦还在响。
+        </h1>
         <div className="social">
           <a href="https://github.com/fulgari">
             GitHub <Arrow dir="out" />
