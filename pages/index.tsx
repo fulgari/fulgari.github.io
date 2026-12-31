@@ -9,20 +9,14 @@ function Frontispiece() {
   return (
     <section className="front">
       <Silk />
-      <div className="shell intro">
-        <h1>
-          光标闪了两下，
-          <br />
-          琴弦还在响。
-        </h1>
-        <div className="social">
-          <a href="https://github.com/fulgari">
-            GitHub <Arrow dir="out" />
-          </a>
-          <a href="https://juejin.cn/user/1345457963935086">
-            掘金 <Arrow dir="out" />
-          </a>
-        </div>
+      <h1 className="visually-hidden">Fulgari</h1>
+      <div className="shell social">
+        <a href="https://github.com/fulgari">
+          GitHub <Arrow dir="out" />
+        </a>
+        <a href="https://juejin.cn/user/1345457963935086">
+          掘金 <Arrow dir="out" />
+        </a>
       </div>
     </section>
   );
