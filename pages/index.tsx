@@ -1,4 +1,4 @@
-import GlassCover from '../components/GlassCover';
+import Cover from '../components/Cover';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Layout, Arrow } from '../layout/layout';
@@ -8,7 +8,7 @@ type Post = { title: string; slug: string; date: string };
 function Frontispiece() {
   return (
     <section className="front">
-      <GlassCover />
+      <Cover />
       <h1 className="visually-hidden">Fulgari</h1>
       <div className="shell social">
         <a href="https://github.com/fulgari">

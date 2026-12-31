@@ -237,12 +237,12 @@ nav a:hover:after {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #07090b url(/glass.webp) center / cover no-repeat;
+  background: #07090b url(/structure.webp) center / auto 100% no-repeat;
   color: #f1f0ec;
   display: grid;
   min-height: clamp(300px, 26vw, 375px);
 }
-.glass {
+.architecture {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -250,35 +250,12 @@ nav a:hover:after {
   z-index: -2;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.7s;
 }
-.glass.ready {
+.architecture.ready {
   opacity: 1;
-}
-.motion {
-  position: absolute;
-  z-index: 1;
-  right: max(8.5%, calc((100% - 1056px) / 2));
-  bottom: 24px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  margin-right: -12px;
-  opacity: 0.68;
-  transition:
-    opacity 0.25s,
-    background 0.25s;
-}
-.motion:hover,
-.motion:focus-visible {
-  opacity: 1;
-  background: #ffffff12;
 }
 @media (prefers-reduced-motion: reduce) {
-  .glass,
-  .motion {
+  .architecture {
     display: none;
   }
 }
@@ -288,8 +265,8 @@ nav a:hover:after {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, #060809ab 0%, transparent 32%, transparent 70%, #0d0f10 100%),
-    linear-gradient(90deg, #07090b 0%, transparent 39%, transparent 81%, #07090b 100%);
+    linear-gradient(180deg, #060809d9, #06080999 54px, transparent 40%, transparent 70%, #0d0f10),
+    linear-gradient(90deg, #07090b, transparent 38%, transparent 62%, #07090b);
 }
 .visually-hidden {
   position: absolute;
@@ -957,8 +934,9 @@ summary {
   }
   .front:before {
     background:
-      linear-gradient(180deg, #090a0cbb, transparent 26%, #080a0cad 74%, #0d0f10),
-      linear-gradient(90deg, #05070950, transparent 85%);
+      linear-gradient(180deg, #090a0cee, #090a0ca6 21%, transparent 45%, #080a0c30 65%, #0d0f10),
+      radial-gradient(ellipse 210px 88px at 90px 85%, #07090be6, transparent),
+      linear-gradient(90deg, #05070960, transparent 50%);
   }
   .block {
     padding: 38px 0 12px;
@@ -1070,9 +1048,9 @@ summary {
     font-size: 15px;
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 700px) {
   .front {
-    background-image: url(/glass-mobile.webp);
+    background-image: url(/structure-mobile.webp);
   }
 }
 @media (max-width: 375px) {
