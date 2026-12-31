@@ -255,6 +255,22 @@ nav a:hover:after {
   background: url(/graphite.webp) 55% center/cover no-repeat;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .fold[data-glow='true']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 24vh 14vh at var(--glow-x, 50%) var(--glow-y, 50%),
+      #d9e7fb25,
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .front[data-lit] .fold[data-glow='true'][data-paused='false']::before {
+    opacity: 1;
+    transition-duration: 0.15s;
+  }
   .fold[data-glow='true']::after {
     content: '';
     position: absolute;
