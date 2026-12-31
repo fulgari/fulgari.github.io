@@ -237,65 +237,22 @@ nav a:hover:after {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #050506;
+  background: #07090b url(/glass.webp) center / cover no-repeat;
   color: #f1f0ec;
   display: grid;
   min-height: clamp(300px, 26vw, 375px);
 }
-.fold,
-.silk {
+.glass {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: -2;
   pointer-events: none;
-}
-.fold {
-  background: url(/graphite.webp) 55% center/cover no-repeat;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .fold[data-glow='true']::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      ellipse 24vh 14vh at var(--glow-x, 50%) var(--glow-y, 50%),
-      #d9e7fb25,
-      transparent
-    );
-    opacity: 0;
-    transition: opacity 0.5s;
-  }
-  .front[data-lit] .fold[data-glow='true'][data-paused='false']::before {
-    opacity: 1;
-    transition-duration: 0.15s;
-  }
-  .fold[data-glow='true']::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(125deg, transparent 40%, #cad6e323 53%, transparent 66%);
-    animation: drift 6s ease-in-out infinite alternate;
-  }
-  .fold[data-paused='true']::after {
-    animation-play-state: paused;
-  }
-}
-@keyframes drift {
-  from {
-    transform: translateX(-12%);
-    opacity: 0.3;
-  }
-  to {
-    transform: translateX(47%);
-  }
-}
-.silk {
   opacity: 0;
   transition: opacity 0.7s;
 }
-.silk.ready {
+.glass.ready {
   opacity: 1;
 }
 .motion {
@@ -320,7 +277,7 @@ nav a:hover:after {
   background: #ffffff12;
 }
 @media (prefers-reduced-motion: reduce) {
-  .silk,
+  .glass,
   .motion {
     display: none;
   }
@@ -332,7 +289,7 @@ nav a:hover:after {
   z-index: -1;
   background:
     linear-gradient(180deg, #060809ab 0%, transparent 32%, transparent 70%, #0d0f10 100%),
-    linear-gradient(90deg, #090b0c70, transparent 72%);
+    linear-gradient(90deg, #07090b 0%, transparent 39%, transparent 81%, #07090b 100%);
 }
 .visually-hidden {
   position: absolute;
@@ -998,13 +955,10 @@ summary {
   .front {
     min-height: 250px;
   }
-  .fold {
-    background-position: 70% center;
-  }
   .front:before {
     background:
       linear-gradient(180deg, #090a0cbb, transparent 26%, #080a0cad 74%, #0d0f10),
-      linear-gradient(90deg, #050709ad, transparent 95%);
+      linear-gradient(90deg, #05070950, transparent 85%);
   }
   .block {
     padding: 38px 0 12px;
@@ -1114,6 +1068,11 @@ summary {
   }
   .numbers b {
     font-size: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .front {
+    background-image: url(/glass-mobile.webp);
   }
 }
 @media (max-width: 375px) {

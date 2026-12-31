@@ -64,7 +64,6 @@ export function Layout({
     <>
       <Head>
         <title>{title ? title + ' · Fulgari' : 'Fulgari · 手记与作品'}</title>
-        {home && <link rel="preload" href="/graphite.webp" as="image" />}
         <meta name="description" content={desc} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

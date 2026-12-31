@@ -35,6 +35,9 @@ dependencies:
   remark-html:
     specifier: ^15.0.1
     version: registry.npmmirror.com/remark-html@15.0.1
+  three:
+    specifier: 0.170.0
+    version: 0.170.0
 
 devDependencies:
   '@types/highlight.js':
@@ -162,6 +165,10 @@ packages:
     requiresBuild: true
     dev: true
     optional: true
+
+  /three@0.170.0:
+    resolution: {integrity: sha512-FQK+LEpYc0fBD+J8g6oSEyyNzjp+Q7Ks1C568WWaoMRLW+TkNNWmenWeGgJjV105Gd+p/2ql1ZcjYvNiPZBhuQ==}
+    dev: false
 
   registry.npmmirror.com/@aashutoshrathi/word-wrap@1.2.6:
     resolution: {integrity: sha512-1Yjs2SvM8TflER/OD3cOjhWWOZb58A2t7wpE2S9XfBYTiIl+XFhQG2bjy4Pu1I+EAlCNUzRDYDdFwFYUKvXcIA==, registry: https://registry.npm.taobao.org/, tarball: https://registry.npmmirror.com/@aashutoshrathi/word-wrap/-/word-wrap-1.2.6.tgz}
